@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Realty for Beanie — Toronto rentals near SickKids</title>
+    <style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #f7f6f2; color: #1a1d24;
+  font-family: system-ui, -apple-system, 'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+header.site { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+  border-bottom: 1px solid #e6e3da; padding-bottom: 18px; margin-bottom: 28px; }
+header.site h1 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
+header.site .sub { color: #525a6a; font-size: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 12px 24px; color: #525a6a;
+  font-size: 13px; margin: 6px 0 18px; }
+.meta-row b { color: #1a1d24; }
+.summary { background: #ffffff; border: 1px solid #e6e3da;
+  border-radius: 14px; padding: 18px 22px; margin-bottom: 22px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.summary .stat .n { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.summary .stat .l { font-size: 12px; color: #8a93a3; text-transform: uppercase;
+  letter-spacing: 0.08em; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.filter-bar button { font: inherit; padding: 6px 12px; border-radius: 999px;
+  background: #ffffff; border: 1px solid #e6e3da; cursor: pointer;
+  color: #525a6a; }
+.filter-bar button.active { background: #1a1d24; color: white; border-color: #1a1d24; }
+.card { background: #ffffff; border: 1px solid #e6e3da;
+  border-radius: 14px; padding: 0; margin: 0 0 18px; overflow: hidden;
+  display: grid; grid-template-columns: 280px 1fr; }
+@media (max-width: 720px) { .card { grid-template-columns: 1fr; } }
+.card.removed { opacity: 0.55; }
+.card.fail { background: #faf6ee; }
+.card .photo { background: #ece8df; min-height: 200px; background-size: cover;
+  background-position: center; }
+.card .body { padding: 18px 22px; }
+.card .row1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  flex-wrap: wrap; }
+.card h2 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.card .addr { color: #525a6a; font-size: 13px; }
+.score { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; font-size: 13px; font-weight: 600; }
+.score .num { font-variant-numeric: tabular-nums; }
+.price { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.price.tba { color: #8a93a3; font-weight: 500; font-style: italic; font-size: 15px; }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px 14px; color: #525a6a;
+  font-size: 13px; margin: 8px 0 10px; }
+.tag { display: inline-block; background: #f7f6f2; padding: 2px 8px; border-radius: 6px;
+  border: 1px solid #e6e3da; font-size: 12px; color: #525a6a; }
+.tag.good { background: #d1fae5; border-color: #d1fae5;
+  color: #065f46; }
+.tag.warn { background: #fed7aa; border-color: #fed7aa;
+  color: #7c2d12; }
+.tag.bad { background: #fee2e2; border-color: #fee2e2;
+  color: #7f1d1d; }
+.desc { font-size: 14px; color: #525a6a; margin: 8px 0 12px; max-height: 4.2em;
+  overflow: hidden; text-overflow: ellipsis; }
+.score-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px; padding: 8px 0 0; border-top: 1px solid #ece8df; margin-top: 10px; }
+.score-breakdown .b { font-size: 12px; }
+.score-breakdown .b .l { color: #8a93a3; text-transform: uppercase;
+  letter-spacing: 0.06em; font-size: 10px; }
+.score-breakdown .b .v { font-weight: 600; }
+.score-breakdown .b .n { color: #8a93a3; font-size: 11px; }
+.actions { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 7px 14px; border-radius: 8px; text-decoration: none;
+  font-size: 13px; font-weight: 500; border: 1px solid #e6e3da;
+  color: #1a1d24; background: #ffffff; }
+.btn.primary { background: #1a1d24; color: white; border-color: #1a1d24; }
+footer.foot { margin-top: 36px; color: #8a93a3; font-size: 12px; text-align: center; }
+.fail-reasons { background: #fed7aa; color: #7c2d12; padding: 6px 10px;
+  border-radius: 6px; font-size: 12px; margin: 6px 0; }
+.removed-banner { background: #fee2e2; color: #7f1d1d; padding: 6px 10px;
+  border-radius: 6px; font-size: 12px; margin: 6px 0; font-weight: 600; }
+.section-h { margin: 26px 0 12px; font-size: 18px; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <header class="site">
+            <h1>Realty for Beanie</h1>
+            <span class="sub">Furnished rentals near SickKids · July–November 2026</span>
+        </header>
+        <div class="meta-row">
+            <span>Target: <b>Hospital for Sick Children (SickKids)</b></span>
+            <span>Move-in: <b>2026-07-01</b></span>
+            <span>Move-out: <b>2026-11-30</b></span>
+            <span>Budget: <b>$2400</b> target, <b>$3000</b> max preferred</span>
+            <span>Last updated: <b>2026-05-27</b></span>
+        </div>
+        <div class="summary">
+            <div class="stat"><div class="n">11</div><div class="l">Total tracked</div></div>
+            <div class="stat"><div class="n">8</div><div class="l">Pass filters</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">New today</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">Updated today</div></div>
+            <div class="stat"><div class="n">0</div><div class="l">Removed today</div></div>
+        </div>
+        <h2 class="section-h">Top matches <span style="color:#8a93a3;font-weight:400;font-size:14px;">(8)</span></h2><p style="color:#525a6a;font-size:14px;margin:0 0 14px;">Listings that meet all hard requirements, ranked by overall score.</p>
+    <article class="card" data-score="71.6" data-passes="true" data-status="active">
+        <div class="photo" style="background-image:url('https://img.zumpercdn.com/202438953/1280x960?auto=format')"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Karma Condos Studio — 15 Grenville Street</h2>
+                    <div class="addr">15 Grenville Street, Toronto, ON M4Y 0B9</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#0ea5e9;color:#ffffff;">
+                        <span class="num">72/100</span> · Strong
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price">$2,100</span>
+                        <span style="color:#8a93a3;font-size:12px;"> /mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~0.74 km / ~10 min walk</span>
+                <span>·</span>
+                <span>padmapper</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag warn">Furnishing TBD</span><span class="tag">Studio</span><span class="tag">448 sqft</span><span class="tag">Built 2013</span></div>
+            <div class="fail-reasons" style="background:#fef3c7;color:#78350f;">Listed as unavailable on most recent fetch — keep watching</div>
+            <div class="desc">Karma Condos studio at Bay/Yonge &amp; College. Designer kitchen with stone countertops, undermount sink. Floor-to-ceiling windows, plank hardwood floors, south-facing city views. Steps to Hospital Row, U of T, Eaton Centre. Includes fridge, flat-top stove, microwave, dishwasher, sta…</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">85<span class="n"> / 100</span></div>
+            <div class="n">~0.74 km / ~10 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">94<span class="n"> / 100</span></div>
+            <div class="n">$2100 CAD (target $2400)</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">448 sqft, studio</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">62<span class="n"> / 100</span></div>
+            <div class="n">built 2013 (13 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">30<span class="n"> / 100</span></div>
+            <div class="n">furnished (basic)</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.padmapper.com/rentals/2521080p/studio-1-bath-apartment-at-15-grenville-street-toronto-on-m4y-0b9" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6618821,-79.38413020000002&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="65.8" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Toronto Boutique Apartments — Hospital District Luxury Furnished</h2>
+                    <div class="addr">Multiple downtown medical-district locations</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#0ea5e9;color:#ffffff;">
+                        <span class="num">66/100</span> · Strong
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~0.15 km / ~2 min walk</span>
+                <span>·</span>
+                <span>toronto_boutique_apartments</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span></div>
+            
+            <div class="desc">Toronto Boutique Apartments — luxury furnished suites near major hospitals. Provider — contact for specific availability and pricing.</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">100<span class="n"> / 100</span></div>
+            <div class="n">~0.15 km / ~2 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">65<span class="n"> / 100</span></div>
+            <div class="n">luxury</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">furnished (basic)</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://torontoboutiqueapartments.com/luxury-apartments-near-hospitals/" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.658,-79.387&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="64.8" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>MAC Furnished Residences — Medical District Suites</h2>
+                    <div class="addr">Multiple locations near SickKids, Toronto General, Mount Sinai</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">65/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~0.15 km / ~2 min walk</span>
+                <span>·</span>
+                <span>mac_furnished_residences</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span></div>
+            
+            <div class="desc">MAC Furnished Residences serves Toronto medical district patients and staff. Fully furnished suites within walking distance of major hospitals. Provider — contact for specific unit availability and pricing for July 2026.</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">100<span class="n"> / 100</span></div>
+            <div class="n">~0.15 km / ~2 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">55<span class="n"> / 100</span></div>
+            <div class="n">year unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">fully furnished</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.macsuites.ca/need-a-short-term-furnished-rental-in-toronto-while-getting-medical-treatment/" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.658,-79.387&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="64.6" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>The Livmore — DelSuites Furnished Apartment, 55 Gerrard St W</h2>
+                    <div class="addr">55 Gerrard Street West, Toronto, ON</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">65/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~0.72 km / ~10 min walk</span>
+                <span>·</span>
+                <span>delsuites</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Built 2020</span></div>
+            <div class="fail-reasons" style="background:#fef3c7;color:#78350f;">Provider page — contact for live availability and quote (647-370-4313)</div>
+            <div class="desc">DelSuites Toronto downtown location at The Livmore. Walking distance to SickKids, Toronto General, Princess Margaret, Mount Sinai, Women&#x27;s College. 30-night minimum stay. Fully furnished with linens, kitchen, in-unit laundry, utilities, WiFi, TV. Bi-weekly cleaning. AODA complian…</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">87<span class="n"> / 100</span></div>
+            <div class="n">~0.72 km / ~10 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">78<span class="n"> / 100</span></div>
+            <div class="n">built 2020 (6 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">64<span class="n"> / 100</span></div>
+            <div class="n">+clean</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">fully furnished</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.delsuites.com/locations/toronto/55-gerrard-street-west" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6606,-79.3826&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="53.3" data-passes="true" data-status="active">
+        <div class="photo" style="background-image:url('https://img.zumpercdn.com/332343493/1280x960?auto=format')"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Furnished Bachelor — 555 Yonge Street, 8th flr</h2>
+                    <div class="addr">555 Yonge Street #8th flr, Toronto, ON M4Y 3A6</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">53/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price">$1,850</span>
+                        <span style="color:#8a93a3;font-size:12px;"> /mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~1.09 km / ~14 min walk</span>
+                <span>·</span>
+                <span>padmapper</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Studio</span><span class="tag">385 sqft</span></div>
+            <div class="fail-reasons" style="background:#fef3c7;color:#78350f;">Listed as unavailable on most recent fetch — keep watching</div>
+            <div class="desc">385 sqft north-facing bachelor with 9&#x27; ceilings in a converted 9-storey office building. Furnished with queen bed, wall-mounted 40&quot; Samsung smart TV, dishwasher, fridge, oven, ensuite washer/dryer. Building: rooftop sauna/BBQ, exercise room, party room with fireplace, library, 24…</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">46<span class="n"> / 100</span></div>
+            <div class="n">~1.09 km / ~14 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">70<span class="n"> / 100</span></div>
+            <div class="n">$1850 CAD (target $2400)</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">35<span class="n"> / 100</span></div>
+            <div class="n">385 sqft, studio</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">55<span class="n"> / 100</span></div>
+            <div class="n">year unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">furnished (basic)</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.padmapper.com/rentals/380444p/studio-1-bath-apartment-at-555-yonge-street-toronto-on-m4y-3a6" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6647233,-79.3840836&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="51.1" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Urban Flats — 140 Simcoe Street (University Place)</h2>
+                    <div class="addr">140 Simcoe Street, Toronto, ON M5H 4E9</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">51/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~1.00 km / ~13 min walk</span>
+                <span>·</span>
+                <span>urban_flats_toronto</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Built 2007</span></div>
+            <div class="fail-reasons" style="background:#fef3c7;color:#78350f;">Provider page — contact 416-656-5858 for quote and availability for July 2026</div>
+            <div class="desc">Urban Flats boutique furnished apartments. Designer-curated suites, fully equipped kitchen, in-unit washer/dryer, luxurious linens, HD TV, unlimited WiFi, heat/electricity/water/AC all included, bi-weekly housekeeping. 30-day minimum stay. Easy access to business/entertainment/me…</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">56<span class="n"> / 100</span></div>
+            <div class="n">~1.00 km / ~13 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">52<span class="n"> / 100</span></div>
+            <div class="n">built 2007 (19 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">fully equipped</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://urbanflatstoronto.com/locations/140-simcoe-st/" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6504,-79.3892&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="50.2" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>QWest — DelSuites Furnished Apartment, 168 Simcoe St</h2>
+                    <div class="addr">168 Simcoe Street, Toronto, ON</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">50/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~1.09 km / ~15 min walk</span>
+                <span>·</span>
+                <span>delsuites</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Built 2013</span></div>
+            <div class="fail-reasons" style="background:#fef3c7;color:#78350f;">Provider page — contact for live availability and quote</div>
+            <div class="desc">DelSuites Toronto location at QWest condos, downtown. Hospital Row within walking distance — SickKids is approximately 1.2 km / 15 min walk. Fully furnished, all utilities and WiFi included, in-unit laundry, weekly/bi-weekly cleaning. 30-night minimum stay.</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">45<span class="n"> / 100</span></div>
+            <div class="n">~1.09 km / ~15 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">62<span class="n"> / 100</span></div>
+            <div class="n">built 2013 (13 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">64<span class="n"> / 100</span></div>
+            <div class="n">+clean</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">70<span class="n"> / 100</span></div>
+            <div class="n">fully furnished; wifi included</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.delsuites.com/locations/toronto/168-simcoe-street" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6498,-79.3902&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card" data-score="41.3" data-passes="true" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Urban Flats — 30 Nelson Street</h2>
+                    <div class="addr">30 Nelson Street, Toronto, ON M5V 0H5</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#c2410c;color:#ffffff;">
+                        <span class="num">41/100</span> · Marginal
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~1.36 km / ~18 min walk</span>
+                <span>·</span>
+                <span>urban_flats_toronto</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Built 2017</span></div>
+            
+            <div class="desc">Urban Flats luxury furnished suite at 30 Nelson. Boutique design, indoor/outdoor rooftop club, fitness centre, indoor parking, 24-hr security. All utilities, WiFi, HD TV, linens, kitchen, bi-weekly cleaning included. 30-day min. ~1.6 km from SickKids — may be marginal on walking …</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">15<span class="n"> / 100</span></div>
+            <div class="n">~1.36 km / ~18 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">69<span class="n"> / 100</span></div>
+            <div class="n">built 2017 (9 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">64<span class="n"> / 100</span></div>
+            <div class="n">+clean</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">furnished (basic)</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://urbanflatstoronto.com/locations/30-nelson-street/" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6481,-79.392&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+        <h2 class="section-h">Worth knowing about (filters not fully met) <span style="color:#8a93a3;font-weight:400;font-size:14px;">(3)</span></h2><p style="color:#525a6a;font-size:14px;margin:0 0 14px;">Listings just outside the criteria — kept for context.</p>
+    <article class="card fail" data-score="58.2" data-passes="false" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Canada Suites — 1BR Furnished near SickKids</h2>
+                    <div class="addr">Downtown Toronto (College subway area)</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#b45309;color:#ffffff;">
+                        <span class="num">58/100</span> · Okay
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price">$3,998</span>
+                        <span style="color:#8a93a3;font-size:12px;"> /mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~0.54 km / ~7 min walk</span>
+                <span>·</span>
+                <span>canada_suites</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">1 BR</span></div>
+            <div class="fail-reasons">Filter notes: price $3998 &gt; hard max $3500</div>
+            <div class="desc">Canada Suites 1-bedroom furnished apartment near SickKids, Toronto General, Princess Margaret, Mount Sinai, Women&#x27;s College. Simmons Beautyrest beds, fully equipped kitchen, in-suite W/D, FREE hydro/water/heat/AC, FREE ultra-fast WiFi, FREE unlimited NA calls, Roku TV with 500+ c…</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">100<span class="n"> / 100</span></div>
+            <div class="n">~0.54 km / ~7 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">0<span class="n"> / 100</span></div>
+            <div class="n">$3998 CAD (target $2400)</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">70<span class="n"> / 100</span></div>
+            <div class="n">1 BR</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">55<span class="n"> / 100</span></div>
+            <div class="n">year unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">70<span class="n"> / 100</span></div>
+            <div class="n">all-inclusive; fully equipped</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.canadasuites.com/guests_favorite_room/1-bedroom-furnished-apartments-toronto/" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6602,-79.3845&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card fail" data-score="41.5" data-passes="false" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>The Well — DelSuites Furnished Apartment, 470 Front St W</h2>
+                    <div class="addr">470 Front Street West, Toronto, ON</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#c2410c;color:#ffffff;">
+                        <span class="num">42/100</span> · Marginal
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price tba">Price on request</span>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~2.38 km / ~32 min walk</span>
+                <span>·</span>
+                <span>delsuites</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag good">Furnished</span><span class="tag">Built 2024</span></div>
+            <div class="fail-reasons">Filter notes: ~2.38 km from SickKids (&gt;1.5 km / 20 min walk)</div>
+            <div class="desc">DelSuites at The Well — newest downtown location (2024). Fully furnished, 30-night minimum. NOTE: ~2 km from SickKids — likely fails 20-min walk requirement. Include in baseline for monitoring; may be excluded by filter.</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">0<span class="n"> / 100</span></div>
+            <div class="n">~2.38 km / ~32 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">40<span class="n"> / 100</span></div>
+            <div class="n">price unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">size unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">100<span class="n"> / 100</span></div>
+            <div class="n">built 2024 (2 yrs old)</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">fully furnished</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.delsuites.com/locations/toronto/470-front-street-west" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6433,-79.4015&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+
+    <article class="card fail" data-score="30.7" data-passes="false" data-status="active">
+        <div class="photo"></div>
+        <div class="body">
+            <div class="row1">
+                <div>
+                    <h2>Studio Apartment — 116 Yorkville Ave</h2>
+                    <div class="addr">116 Yorkville Ave, Toronto, ON M5R 1C2</div>
+                </div>
+                <div style="text-align:right;">
+                    <span class="score" style="background:#9ca3af;color:#ffffff;">
+                        <span class="num">31/100</span> · Weak
+                    </span>
+                    <div style="margin-top:6px;">
+                        <span class="price">$3,251</span>
+                        <span style="color:#8a93a3;font-size:12px;"> /mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row2">
+                <span>~1.93 km / ~26 min walk</span>
+                <span>·</span>
+                <span>padmapper</span>
+                <span>·</span><span>First seen 2026-05-27</span>
+            </div>
+            <div><span class="tag warn">Furnishing TBD</span><span class="tag">Studio</span></div>
+            <div class="fail-reasons">Filter notes: ~1.93 km from SickKids (&gt;1.5 km / 20 min walk)</div>
+            <div class="desc">Studio apartment in Yorkville. Business center, elevator. Listed as short-term on PadMapper. NOTE: ~1.7 km from SickKids — likely outside 20-min walk requirement.</div>
+            <div class="score-breakdown">
+        <div class="b">
+            <div class="l">distance</div>
+            <div class="v">0<span class="n"> / 100</span></div>
+            <div class="n">~1.93 km / ~26 min walk</div>
+        </div>
+        <div class="b">
+            <div class="l">price</div>
+            <div class="v">30<span class="n"> / 100</span></div>
+            <div class="n">$3251 CAD (target $2400)</div>
+        </div>
+        <div class="b">
+            <div class="l">size</div>
+            <div class="v">50<span class="n"> / 100</span></div>
+            <div class="n">studio</div>
+        </div>
+        <div class="b">
+            <div class="l">newness</div>
+            <div class="v">55<span class="n"> / 100</span></div>
+            <div class="n">year unknown</div>
+        </div>
+        <div class="b">
+            <div class="l">condition</div>
+            <div class="v">60<span class="n"> / 100</span></div>
+            <div class="n">neutral signals</div>
+        </div>
+        <div class="b">
+            <div class="l">furnishing quality</div>
+            <div class="v">30<span class="n"> / 100</span></div>
+            <div class="n">furnished (basic)</div>
+        </div></div>
+            <div class="actions">
+                <a class="btn primary" href="https://www.padmapper.com/rentals/63835708/studio-1-bath-apartment-at-116-yorkville-ave-toronto-on-m5r-1c2" target="_blank">View original →</a>
+                <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=43.6712,-79.392&destination=43.65755,-79.38839&travelmode=walking" target="_blank">Walking route to SickKids</a>
+            </div>
+        </div>
+    </article>
+    
+        
+        <footer class="foot">
+            Generated 2026-05-27T01:36:41 ·
+            Scoring weights: distance 30 · price 25 · size 15 · newness 15 · condition 10 · furnishing quality 5 ·
+            <a href="https://www.sickkids.ca/" style="color:#8a93a3;">SickKids reference</a>
+        </footer>
+    </div>
+</body>
+</html>

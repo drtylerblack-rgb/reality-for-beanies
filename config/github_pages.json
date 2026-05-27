@@ -1,0 +1,6 @@
+{
+  "repo_dir": "/sessions/great-practical-lovelace/mnt/realty",
+  "windows_repo_dir": "D:\\programming\\claudeprojects\\realty",
+  "branch": "main",
+  "_comment": "After the pipeline finishes, the scheduled task will cd to repo_dir, git add docs/index.html, commit, and push. Pushes only happen when git is configured to authenticate non-interactively."
+}

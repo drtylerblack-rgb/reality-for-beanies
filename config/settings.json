@@ -1,0 +1,133 @@
+{
+  "search_meta": {
+    "project_name": "Realty for Beanie",
+    "tenant_name": "Beanie",
+    "purpose": "5-month furnished rental near SickKids Hospital, Toronto",
+    "search_window": {
+      "move_in": "2026-07-01",
+      "move_out": "2026-11-30",
+      "duration_months": 5
+    }
+  },
+  "target": {
+    "name": "Hospital for Sick Children (SickKids)",
+    "address": "555 University Avenue, Toronto, ON M5G 1X8",
+    "latitude": 43.65755,
+    "longitude": -79.38839,
+    "max_walk_minutes": 20,
+    "walking_speed_kph": 4.5,
+    "max_walk_km": 1.5,
+    "scoring_walk_km_ideal": 0.6
+  },
+  "requirements": {
+    "must_be_furnished": true,
+    "must_be_whole_unit": true,
+    "min_bedrooms": 0,
+    "studio_allowed": true,
+    "must_accept_5_month_lease": true
+  },
+  "price": {
+    "currency": "CAD",
+    "target": 2400,
+    "max_preferred": 3000,
+    "hard_max": 3500
+  },
+  "recipients": {
+    "tyler": "dr.tylerblack@gmail.com",
+    "beanie": "lindavchen@gmail.com"
+  },
+  "scoring": {
+    "weights": {
+      "distance": 30,
+      "price": 25,
+      "size": 15,
+      "newness": 15,
+      "condition": 10,
+      "furnishing_quality": 5
+    },
+    "notes": "All weights sum to 100. Furnished is a hard filter; this weight rewards quality of furnishing."
+  },
+  "sources": {
+    "padmapper": {
+      "url": "https://www.padmapper.com/apartments/toronto-on?box=-79.405,-79.371,43.645,43.670&minprice=0&maxprice=3500&furnished=true",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "zumper": {
+      "url": "https://www.zumper.com/apartments-for-rent/toronto-on/short-term",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "rentals_ca": {
+      "url": "https://rentals.ca/toronto/all-apartments-condos?subtype=condo,apartment&furnished=furnished",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "furnished_finder": {
+      "url": "https://www.furnishedfinder.com/housing/Toronto--ON",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "sabbatical_homes": {
+      "url": "https://www.sabbaticalhomes.com/Listings/Search?city=Toronto&country=Canada",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "delsuites": {
+      "url": "https://www.delsuites.com/",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "blueground": {
+      "url": "https://www.theblueground.com/furnished-apartments-toronto-canada",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "urban_flats_toronto": {
+      "url": "https://urbanflatstoronto.com/",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "sublet_com": {
+      "url": "https://www.sublet.com/apartments-for-rent/toronto-area/",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "toronto_off_campus": {
+      "url": "https://www.torontooffcampus.ca/housing/extras-Furnished",
+      "enabled": true,
+      "scrape_difficulty": "easy"
+    },
+    "viewit_ca": {
+      "url": "https://www.viewit.ca/SearchResults.aspx?type=apt&city=Toronto",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "liv_rent": {
+      "url": "https://liv.rent/Toronto-rentals",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "corporate_stays": {
+      "url": "https://www.corporatestays.com/en/canada/toronto",
+      "enabled": true,
+      "scrape_difficulty": "moderate"
+    },
+    "realtor_ca": {
+      "url": "https://www.realtor.ca/map#ZoomLevel=15&Center=43.6577%2C-79.3884&LatitudeMax=43.66&LongitudeMax=-79.378&LatitudeMin=43.655&LongitudeMin=-79.398&PropertyTypeGroupID=1&TransactionTypeId=3",
+      "enabled": true,
+      "scrape_difficulty": "hard"
+    },
+    "kijiji": {
+      "url": "https://www.kijiji.ca/b-apartments-condos/city-of-toronto/furnished/k0c37l1700273",
+      "enabled": true,
+      "scrape_difficulty": "hard"
+    },
+    "facebook_marketplace": {
+      "url": "https://www.facebook.com/marketplace/toronto/propertyrentals",
+      "enabled": false,
+      "scrape_difficulty": "very_hard",
+      "note": "Disabled by default — requires login. Re-enable if browser session available."
+    }
+  }
+}

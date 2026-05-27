@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.log
+
+# Internal pipeline state — don't publish these
+data/listings.json
+data/evaluations.json
+data/history.json
+data/last_run_summary.json
+data/today_gathered.json
+data/emails/
+
+# Keep these in the repo
+!data/seed_listings.json
+!data/manual_additions.json
